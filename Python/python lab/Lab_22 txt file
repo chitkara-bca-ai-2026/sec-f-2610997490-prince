@@ -1,0 +1,20 @@
+==================================================
+          KEYWORD SEARCH UTILITY
+==================================================
+
+Select an operation:
+1. Search Keyword in Document
+2. View File Content
+3. Exit
+
+Enter your choice (1-3): 1
+Enter keyword to search: python
+
+--- Search Results ---
+Line 1: Python is a popular programming language.
+Line 2: Python is easy to learn and understand.
+Line 3: Many students use Python for programming.
+Line 4: Learning python improves logical thinking.
+Line 5: Python is used in Artificial Intelligence.
+
+Total occurrences found: 5
