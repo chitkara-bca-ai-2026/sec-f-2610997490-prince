@@ -1,0 +1,130 @@
+import csv
+import os
+
+CSV_FILE = "student_data.csv"
+PASS_THRESHOLD = 50
+
+
+def read_all_students(filename):
+    """Read and display all student records from the CSV file."""
+    if not os.path.exists(filename):
+        print(f"Error: {filename} was not found.")
+        print("Place the CSV file in the same folder as this Python program.")
+        return
+
+    try:
+        with open(filename, "r", newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
+
+            required_columns = {"Roll No", "Name", "Subject", "Marks"}
+            if not reader.fieldnames or not required_columns.issubset(
+                set(reader.fieldnames)
+            ):
+                print("Error: CSV must contain Roll No, Name, Subject, and Marks columns.")
+                return
+
+            students = list(reader)
+
+        if not students:
+            print("No student records found.")
+            return
+
+        print("\n" + "=" * 62)
+        print("                  ALL ENROLLED STUDENTS")
+        print("=" * 62)
+        print(f"{'Roll No':<12}{'Name':<18}{'Subject':<18}{'Marks':>8}")
+        print("-" * 62)
+
+        for student in students:
+            print(
+                f"{student['Roll No']:<12}"
+                f"{student['Name']:<18}"
+                f"{student['Subject']:<18}"
+                f"{student['Marks']:>8}"
+            )
+
+        print("-" * 62)
+        print(f"Total Records: {len(students)}")
+
+    except (OSError, csv.Error) as error:
+        print(f"Could not read the CSV file: {error}")
+
+
+def filter_students_above_threshold(filename, threshold=PASS_THRESHOLD):
+    """Display students whose marks are greater than the threshold."""
+    if not os.path.exists(filename):
+        print(f"Error: {filename} was not found.")
+        print("Place the CSV file in the same folder as this Python program.")
+        return
+
+    try:
+        with open(filename, "r", newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
+
+            required_columns = {"Roll No", "Name", "Subject", "Marks"}
+            if not reader.fieldnames or not required_columns.issubset(
+                set(reader.fieldnames)
+            ):
+                print("Error: CSV must contain Roll No, Name, Subject, and Marks columns.")
+                return
+
+            qualified_students = []
+
+            for student in reader:
+                try:
+                    marks = float(student["Marks"])
+                    if marks > threshold:
+                        qualified_students.append(student)
+                except (ValueError, TypeError):
+                    print(f"Skipping invalid marks for: {student.get('Name', 'Unknown')}")
+
+        print(f"\n========== STUDENTS SCORING ABOVE {threshold} ==========")
+        print(f"{'Roll No':<12}{'Name':<18}{'Subject':<18}{'Marks':>8}")
+        print("-" * 62)
+
+        if not qualified_students:
+            print("No students scored above the threshold.")
+        else:
+            for student in qualified_students:
+                print(
+                    f"{student['Roll No']:<12}"
+                    f"{student['Name']:<18}"
+                    f"{student['Subject']:<18}"
+                    f"{student['Marks']:>8}"
+                )
+
+        print("-" * 62)
+        print(f"Qualified Students: {len(qualified_students)}")
+
+    except (OSError, csv.Error) as error:
+        print(f"Could not read the CSV file: {error}")
+
+
+def main():
+    """Run the menu until the user chooses Exit."""
+    while True:
+        print("\n" + "=" * 42)
+        print("       STUDENT RESULT ANALYSIS SYSTEM")
+        print("=" * 42)
+        print("1. Display All Students from CSV")
+        print("2. Filter Students (Marks > 50)")
+        print("3. Exit")
+
+        choice = input("\nEnter choice (1-3): ").strip()
+
+        if choice == "1":
+            read_all_students(CSV_FILE)
+
+        elif choice == "2":
+            filter_students_above_threshold(CSV_FILE)
+
+        elif choice == "3":
+            print("Exiting program. Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Please enter 1, 2, or 3.")
+
+
+if __name__ == "__main__":
+    main()
