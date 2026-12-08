@@ -1,0 +1,74 @@
+import numpy as np
+
+
+def main():
+    print("=" * 50)
+    print("          SCIENTIFIC DATA PROCESSING TOOL")
+    print("=" * 50)
+
+    # Read the experimental values from the user.
+    while True:
+        try:
+            count = int(input("How many readings do you want to enter? "))
+            if count <= 0:
+                print("Please enter a positive number of readings.")
+                continue
+            break
+        except ValueError:
+            print("Please enter a valid whole number.")
+
+    readings_list = []
+
+    for i in range(count):
+        while True:
+            try:
+                value = float(input(f"Enter reading {i + 1}: "))
+                readings_list.append(value)
+                break
+            except ValueError:
+                print("Please enter a valid decimal number.")
+
+    # Convert the readings into a one-dimensional NumPy array.
+    readings = np.array(readings_list)
+
+    print("\n--- Array Details ---")
+    print("Original Array:", readings)
+    print("Number of Dimensions (ndim):", readings.ndim)
+    print("Shape:", readings.shape)
+    print("Total Number of Elements (size):", readings.size)
+    print("Data Type (dtype):", readings.dtype)
+
+    # Create a baseline array of zeros with the same size.
+    baseline = np.zeros(readings.size)
+
+    print("\nBaseline Array (zeros):", baseline)
+
+    # Get the offset and scaling factor from the user.
+    while True:
+        try:
+            offset = float(input("\nEnter adjustment value (offset): "))
+            break
+        except ValueError:
+            print("Please enter a valid decimal number.")
+
+    while True:
+        try:
+            factor = float(input("Enter multiplier (scaling factor): "))
+            break
+        except ValueError:
+            print("Please enter a valid decimal number.")
+
+    # Perform vectorized operations without using a loop.
+    adjusted_array = readings + offset
+    scaled_array = readings * factor
+
+    print("\n--- Adjusted Array ---")
+    print("Original Readings:", readings)
+    print("After Adding Offset:", adjusted_array)
+    print("After Multiplying by Scaling Factor:", scaled_array)
+
+    print("\nScientific data processing completed successfully.")
+
+
+if __name__ == "__main__":
+    main()
