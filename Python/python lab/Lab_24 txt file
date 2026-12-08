@@ -1,0 +1,62 @@
+==========================================
+       STUDENT RESULT ANALYSIS SYSTEM
+==========================================
+1. Display All Students from CSV
+2. Filter Students (Marks > 50)
+3. Exit
+
+Enter choice (1-3): 1
+
+==============================================================
+                  ALL ENROLLED STUDENTS
+==============================================================
+Roll No     Name              Subject              Marks
+--------------------------------------------------------------
+121         Aman              Python                  85
+122         Riya              Python                  52
+123         Karan             Python                  45
+124         Neha              Python                  79
+125         Rohit             Python                  31
+126         Pooja             Python                  63
+--------------------------------------------------------------
+Total Records: 6
+
+==========================================
+       STUDENT RESULT ANALYSIS SYSTEM
+==========================================
+1. Display All Students from CSV
+2. Filter Students (Marks > 50)
+3. Exit
+
+Enter choice (1-3): 2
+
+========== STUDENTS SCORING ABOVE 50 ==========
+Roll No     Name              Subject              Marks
+--------------------------------------------------------------
+121         Aman              Python                  85
+122         Riya              Python                  52
+124         Neha              Python                  79
+126         Pooja             Python                  63
+--------------------------------------------------------------
+Qualified Students: 4
+
+==========================================
+       STUDENT RESULT ANALYSIS SYSTEM
+==========================================
+1. Display All Students from CSV
+2. Filter Students (Marks > 50)
+3. Exit
+
+Enter choice (1-3): 3
+Exiting program. Goodbye!
+
+
+SAMPLE student_data.csv CONTENTS
+--------------------------------
+Roll No,Name,Subject,Marks
+121,Aman,Python,85
+122,Riya,Python,52
+123,Karan,Python,45
+124,Neha,Python,79
+125,Rohit,Python,31
+126,Pooja,Python,63
