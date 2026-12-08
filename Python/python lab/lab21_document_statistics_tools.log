@@ -1,0 +1,102 @@
+
+print("==================================================")
+print("        DOCUMENT STATISTICS TOOL")
+print("==================================================")
+
+
+# Function to read document
+def read_document(filename):
+    try:
+        with open(filename, "r", encoding="utf-8") as file:
+            content = file.read()
+        return content
+
+    except FileNotFoundError:
+        print("[ERROR] File not found.")
+        return None
+
+    except PermissionError:
+        print("[ERROR] Permission denied.")
+        return None
+
+
+# Function to calculate document statistics
+def calculate_statistics(content):
+
+    lines = content.splitlines()
+    words = content.split()
+    characters = len(content)
+    characters_without_spaces = len(content.replace(" ", "").replace("\n", ""))
+
+    paragraphs = [
+        p for p in content.split("\n\n") if p.strip()
+    ]
+
+    sentences = [
+        s for s in content.replace("!", ".").replace("?", ".").split(".")
+        if s.strip()
+    ]
+
+    vowels = 0
+    consonants = 0
+    digits = 0
+    spaces = 0
+
+    for char in content:
+        if char.lower() in "aeiou":
+            vowels += 1
+        elif char.isalpha():
+            consonants += 1
+        elif char.isdigit():
+            digits += 1
+        elif char.isspace():
+            spaces += 1
+
+    statistics = {
+        "Lines": len(lines),
+        "Words": len(words),
+        "Characters": characters,
+        "Characters without spaces": characters_without_spaces,
+        "Paragraphs": len(paragraphs),
+        "Sentences": len(sentences),
+        "Vowels": vowels,
+        "Consonants": consonants,
+        "Digits": digits,
+        "Spaces": spaces
+    }
+
+    return statistics
+
+
+# Function to display statistics
+def display_statistics(statistics):
+
+    print("\n==========================================")
+    print("       DOCUMENT STATISTICS REPORT")
+    print("==========================================")
+
+    for key, value in statistics.items():
+        print(f"{key:<30}: {value}")
+
+    print("==========================================")
+
+
+# Main program
+filename = input("Enter document file name: ")
+
+content = read_document(filename)
+
+if content is not None:
+
+    statistics = calculate_statistics(content)
+
+    display_statistics(statistics)
+
+    print("\n[SUCCESS] Document analysis completed.")
+
+else:
+    print("[ERROR] Document analysis failed.")
+
+print("==================================================")
+print("          THANK YOU FOR USING THE TOOL")
+print("==================================================")
