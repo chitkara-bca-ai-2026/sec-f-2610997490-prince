@@ -1,0 +1,27 @@
+==================================================
+          SCIENTIFIC DATA PROCESSING TOOL
+==================================================
+How many readings do you want to enter? 4
+Enter reading 1: 22.5
+Enter reading 2: 24.0
+Enter reading 3: 25.5
+Enter reading 4: 20.0
+
+--- Array Details ---
+Original Array: [22.5 24.  25.5 20. ]
+Number of Dimensions (ndim): 1
+Shape: (4,)
+Total Number of Elements (size): 4
+Data Type (dtype): float64
+
+Baseline Array (zeros): [0. 0. 0. 0.]
+
+Enter adjustment value (offset): 2.5
+Enter multiplier (scaling factor): 1.5
+
+--- Adjusted Array ---
+Original Readings: [22.5 24.  25.5 20. ]
+After Adding Offset: [25.  26.5 28.  22.5]
+After Multiplying by Scaling Factor: [33.75 36.   38.25 30.  ]
+
+Scientific data processing completed successfully.
