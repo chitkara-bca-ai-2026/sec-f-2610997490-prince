@@ -1,0 +1,25 @@
+
+==================================================
+        DOCUMENT STATISTICS TOOL
+==================================================
+Enter document file name: sample.txt
+
+==========================================
+       DOCUMENT STATISTICS REPORT
+==========================================
+Lines                         : 10
+Words                         : 64
+Characters                    : 393
+Characters without spaces     : 330
+Paragraphs                    : 1
+Sentences                     : 20
+Vowels                        : 118
+Consonants                    : 181
+Digits                        : 11
+Spaces                        : 63
+==========================================
+
+[SUCCESS] Document analysis completed.
+==================================================
+          THANK YOU FOR USING THE TOOL
+==================================================
