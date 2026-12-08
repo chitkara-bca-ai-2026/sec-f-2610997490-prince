@@ -1,0 +1,78 @@
+SAMPLE OUTPUT
+Lab 23 - Student File Handling Tool (Python)
+
+The following is an example run. The names and marks are sample inputs.
+User-entered values are shown after the prompts.
+
+================================
+   STUDENT FILE HANDLING TOOL
+================================
+1. Display Records & Class Average
+2. Add & Store Student Marks
+3. Exit
+
+Enter choice (1-3): 2
+Enter Student Name: Rahul
+Enter Student Marks (0-100): 85
+Student record saved successfully!
+
+================================
+   STUDENT FILE HANDLING TOOL
+================================
+1. Display Records & Class Average
+2. Add & Store Student Marks
+3. Exit
+
+Enter choice (1-3): 2
+Enter Student Name: Priya
+Enter Student Marks (0-100): 90
+Student record saved successfully!
+
+================================
+   STUDENT FILE HANDLING TOOL
+================================
+1. Display Records & Class Average
+2. Add & Store Student Marks
+3. Exit
+
+Enter choice (1-3): 2
+Enter Student Name: Aman
+Enter Student Marks (0-100): 75
+Student record saved successfully!
+
+================================
+   STUDENT FILE HANDLING TOOL
+================================
+1. Display Records & Class Average
+2. Add & Store Student Marks
+3. Exit
+
+Enter choice (1-3): 1
+
+========== STUDENT RECORDS ==========
+No.   Student Name                  Marks
+-------------------------------------
+1     Rahul                         85.00
+2     Priya                         90.00
+3     Aman                          75.00
+-------------------------------------
+Total Students: 3
+Total Marks: 250.0
+Class Average: 83.33333333333333
+
+================================
+   STUDENT FILE HANDLING TOOL
+================================
+1. Display Records & Class Average
+2. Add & Store Student Marks
+3. Exit
+
+Enter choice (1-3): 3
+Program exited successfully.
+
+
+CONTENTS OF students_data.txt
+-----------------------------
+Rahul,85.0
+Priya,90.0
+Aman,75.0
