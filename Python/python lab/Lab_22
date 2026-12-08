@@ -1,0 +1,100 @@
+
+print("==================================================")
+print("          KEYWORD SEARCH UTILITY")
+print("==================================================")
+
+
+# Function to search keyword in document
+def search_keyword(filename, keyword):
+
+    try:
+        with open(filename, "r", encoding="utf-8") as file:
+            lines = file.readlines()
+
+        total_occurrences = 0
+        matching_lines = []
+
+        for line_number, line in enumerate(lines, start=1):
+
+            count = line.lower().count(keyword.lower())
+
+            if count > 0:
+                total_occurrences += count
+                matching_lines.append((line_number, line.strip()))
+
+        return total_occurrences, matching_lines
+
+    except FileNotFoundError:
+        print("[ERROR] File not found.")
+        return None, None
+
+    except PermissionError:
+        print("[ERROR] Permission denied.")
+        return None, None
+
+
+# Function to view file content
+def view_file(filename):
+
+    try:
+        with open(filename, "r", encoding="utf-8") as file:
+            content = file.read()
+
+        print("\n--- Document Content ---")
+        print(content)
+
+    except FileNotFoundError:
+        print("[ERROR] File not found.")
+
+    except PermissionError:
+        print("[ERROR] Permission denied.")
+
+
+# Main program
+filename = "input.txt"
+
+while True:
+
+    print("\nSelect an operation:")
+    print("1. Search Keyword in Document")
+    print("2. View File Content")
+    print("3. Exit")
+
+    choice = input("\nEnter your choice (1-3): ")
+
+    if choice == "1":
+
+        keyword = input("Enter keyword to search: ").strip()
+
+        if keyword == "":
+            print("[ERROR] Keyword cannot be empty.")
+            continue
+
+        total, results = search_keyword(filename, keyword)
+
+        if total is not None:
+
+            print("\n--- Search Results ---")
+
+            if total > 0:
+
+                for line_number, line in results:
+                    print(f"Line {line_number}: {line}")
+
+                print("\nTotal occurrences found:", total)
+
+            else:
+                print("[INFO] Keyword not found in document.")
+                print("Total occurrences found: 0")
+
+    elif choice == "2":
+
+        view_file(filename)
+
+    elif choice == "3":
+
+        print("\nThank you for using Keyword Search Utility. Goodbye!")
+        break
+
+    else:
+        print("\n[ERROR] Invalid choice! Please enter a number between 1 and 3.")
